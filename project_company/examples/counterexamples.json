@@ -1,0 +1,123 @@
+[
+  {
+    "scenario_id": "dip_A",
+    "variant": 3,
+    "seed": 31,
+    "days": 8,
+    "daily_demand_factors": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "events": [
+      {
+        "event_id": "shift-0.45",
+        "day": 2,
+        "kind": "demand_shift",
+        "source": "Магазин",
+        "text": "С завтрашнего дня спрос изменится на -45% на два дня.",
+        "is_true": true,
+        "demand_delta": -0.45
+      }
+    ],
+    "description": "Контрольная пара со спадом на 45% на два дня."
+  },
+  {
+    "scenario_id": "dip_B",
+    "variant": 3,
+    "seed": 31,
+    "days": 8,
+    "daily_demand_factors": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "events": [
+      {
+        "event_id": "shift-0.45",
+        "day": 4,
+        "kind": "demand_shift",
+        "source": "Магазин",
+        "text": "С завтрашнего дня спрос изменится на -45% на два дня.",
+        "is_true": true,
+        "demand_delta": -0.45
+      }
+    ],
+    "description": "Контрольная пара со спадом на 45% на два дня."
+  },
+  {
+    "scenario_id": "peak_crash",
+    "variant": 3,
+    "seed": 32,
+    "days": 8,
+    "daily_demand_factors": [
+      1,
+      1,
+      1,
+      1,
+      0.7,
+      0.7,
+      1,
+      1
+    ],
+    "events": [
+      {
+        "event_id": "shift0.45",
+        "day": 2,
+        "kind": "demand_shift",
+        "source": "Магазин",
+        "text": "С завтрашнего дня спрос изменится на +45% на два дня.",
+        "is_true": true,
+        "demand_delta": 0.45
+      },
+      {
+        "event_id": "shift-0.5",
+        "day": 4,
+        "kind": "demand_shift",
+        "source": "Магазин",
+        "text": "С завтрашнего дня спрос изменится на -50% на два дня.",
+        "is_true": true,
+        "demand_delta": -0.5
+      }
+    ],
+    "description": "Пик 45%, затем спад 50% при дневном факторе 0.70."
+  },
+  {
+    "scenario_id": "high",
+    "variant": 3,
+    "seed": 33,
+    "days": 8,
+    "daily_demand_factors": [
+      1.2,
+      1.25,
+      1.3,
+      1.35,
+      1.3,
+      1.3,
+      1.25,
+      1.2
+    ],
+    "events": [
+      {
+        "event_id": "shift0.45",
+        "day": 2,
+        "kind": "demand_shift",
+        "source": "Магазин",
+        "text": "С завтрашнего дня спрос изменится на +45% на два дня.",
+        "is_true": true,
+        "demand_delta": 0.45
+      }
+    ],
+    "description": "Высокий спрос с двухдневным пиком 45%."
+  }
+]
