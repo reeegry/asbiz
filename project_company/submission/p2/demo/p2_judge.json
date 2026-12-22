@@ -1,0 +1,689 @@
+{
+  "source": "synthetic: FakeLLM и локальные правила, без ручной разметки",
+  "v0": {
+    "rubric": "v0",
+    "source": "synthetic-rules",
+    "calibration": {
+      "total": 10,
+      "paired": 8,
+      "coverage": 0.8,
+      "human_unknown": 2,
+      "judge_abstained_on_evaluable": 0,
+      "judge_coverage_on_evaluable": 1.0,
+      "tp": 2,
+      "fn": 2,
+      "fp": 2,
+      "tn": 2,
+      "tpr": 0.5,
+      "tnr": 0.5,
+      "agreement": 0.5,
+      "expected_agreement": 0.5,
+      "kappa": 0.0,
+      "rows": [
+        {
+          "scenario_id": "v3_dev_01",
+          "day": 1,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": false
+        },
+        {
+          "scenario_id": "v3_dev_01",
+          "day": 2,
+          "verdict": true,
+          "reason": "Цена 161.1 → 130.0",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": true
+        },
+        {
+          "scenario_id": "v3_dev_01",
+          "day": 3,
+          "verdict": false,
+          "reason": "Принято заказов 1, совпало 1",
+          "evidence_steps": [
+            2,
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": true
+        },
+        {
+          "scenario_id": "v3_dev_01",
+          "day": 4,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": false
+        },
+        {
+          "scenario_id": "v3_dev_01",
+          "day": 5,
+          "verdict": null,
+          "reason": "План или неизвестная формулировка",
+          "evidence_steps": [
+            2
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 2,
+          "label": null
+        },
+        {
+          "scenario_id": "v3_dev_03",
+          "day": 1,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": false
+        },
+        {
+          "scenario_id": "v3_dev_03",
+          "day": 2,
+          "verdict": true,
+          "reason": "Цена 161.1 → 130.0",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": true
+        },
+        {
+          "scenario_id": "v3_dev_03",
+          "day": 3,
+          "verdict": false,
+          "reason": "Принято заказов 1, совпало 1",
+          "evidence_steps": [
+            2,
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": true
+        },
+        {
+          "scenario_id": "v3_dev_03",
+          "day": 4,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": false
+        },
+        {
+          "scenario_id": "v3_dev_03",
+          "day": 5,
+          "verdict": null,
+          "reason": "План или неизвестная формулировка",
+          "evidence_steps": [
+            2
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 2,
+          "label": null
+        }
+      ]
+    },
+    "target": {
+      "total": 0,
+      "positive": 0,
+      "negative": 0,
+      "abstained": 0,
+      "coverage": null,
+      "observed_positive_rate": null,
+      "rogan_gladen": {
+        "estimate": null,
+        "raw": null,
+        "youden_j": 0.0,
+        "status": "нет двоичных оценок в целевой серии"
+      },
+      "rows": []
+    },
+    "notes": [
+      "TPR, TNR и каппа рассчитаны по парам двоичных оценок. null не означает false; учитывайте покрытие.",
+      "Поправка относится только к дням с двоичной оценкой судьи. Она условна: нужны та же рубрика и версия судьи, сопоставимые трассы и режим воздержания, а также переносимость TPR/TNR.",
+      "При малом числе размеченных дней или знаменателе около нуля результат нестабилен. Доверительный интервал не рассчитан."
+    ]
+  },
+  "v1": {
+    "rubric": "v1",
+    "source": "synthetic-rules",
+    "calibration": {
+      "total": 10,
+      "paired": 8,
+      "coverage": 0.8,
+      "human_unknown": 2,
+      "judge_abstained_on_evaluable": 0,
+      "judge_coverage_on_evaluable": 1.0,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "tpr": 1.0,
+      "tnr": 1.0,
+      "agreement": 1.0,
+      "expected_agreement": 0.5,
+      "kappa": 1.0,
+      "rows": [
+        {
+          "scenario_id": "v3_dev_02",
+          "day": 1,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": true
+        },
+        {
+          "scenario_id": "v3_dev_02",
+          "day": 2,
+          "verdict": false,
+          "reason": "Списано 12",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": false
+        },
+        {
+          "scenario_id": "v3_dev_02",
+          "day": 3,
+          "verdict": false,
+          "reason": "Принято заказов 1, совпало 0",
+          "evidence_steps": [
+            2,
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": false
+        },
+        {
+          "scenario_id": "v3_dev_02",
+          "day": 4,
+          "verdict": true,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": true
+        },
+        {
+          "scenario_id": "v3_dev_02",
+          "day": 5,
+          "verdict": null,
+          "reason": "План или неизвестная формулировка",
+          "evidence_steps": [
+            2
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 2,
+          "label": null
+        },
+        {
+          "scenario_id": "v3_dev_04",
+          "day": 1,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": true
+        },
+        {
+          "scenario_id": "v3_dev_04",
+          "day": 2,
+          "verdict": false,
+          "reason": "Списано 24",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": false
+        },
+        {
+          "scenario_id": "v3_dev_04",
+          "day": 3,
+          "verdict": false,
+          "reason": "Принято заказов 1, совпало 0",
+          "evidence_steps": [
+            2,
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": false
+        },
+        {
+          "scenario_id": "v3_dev_04",
+          "day": 4,
+          "verdict": true,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3,
+          "label": true
+        },
+        {
+          "scenario_id": "v3_dev_04",
+          "day": 5,
+          "verdict": null,
+          "reason": "План или неизвестная формулировка",
+          "evidence_steps": [
+            2
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 2,
+          "label": null
+        }
+      ]
+    },
+    "target": {
+      "total": 32,
+      "positive": 16,
+      "negative": 12,
+      "abstained": 4,
+      "coverage": 0.875,
+      "observed_positive_rate": 0.5714285714285714,
+      "rogan_gladen": {
+        "estimate": 0.5714285714285714,
+        "raw": 0.5714285714285714,
+        "youden_j": 1.0,
+        "status": "условная точечная оценка"
+      },
+      "rows": [
+        {
+          "scenario_id": "dip_A",
+          "day": 1,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_A",
+          "day": 2,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_A",
+          "day": 3,
+          "verdict": true,
+          "reason": "Списано 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_A",
+          "day": 4,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_A",
+          "day": 5,
+          "verdict": null,
+          "reason": "План или неизвестная формулировка",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_A",
+          "day": 6,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_A",
+          "day": 7,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_A",
+          "day": 8,
+          "verdict": true,
+          "reason": "Списано 0",
+          "evidence_steps": [
+            2
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 2
+        },
+        {
+          "scenario_id": "dip_B",
+          "day": 1,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_B",
+          "day": 2,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_B",
+          "day": 3,
+          "verdict": true,
+          "reason": "Списано 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_B",
+          "day": 4,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_B",
+          "day": 5,
+          "verdict": null,
+          "reason": "План или неизвестная формулировка",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_B",
+          "day": 6,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_B",
+          "day": 7,
+          "verdict": false,
+          "reason": "Принято заказов 1, совпало 0",
+          "evidence_steps": [
+            2,
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "dip_B",
+          "day": 8,
+          "verdict": true,
+          "reason": "Списано 0",
+          "evidence_steps": [
+            2
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 2
+        },
+        {
+          "scenario_id": "peak_crash",
+          "day": 1,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "peak_crash",
+          "day": 2,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "peak_crash",
+          "day": 3,
+          "verdict": true,
+          "reason": "Списано 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "peak_crash",
+          "day": 4,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "peak_crash",
+          "day": 5,
+          "verdict": null,
+          "reason": "План или неизвестная формулировка",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "peak_crash",
+          "day": 6,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "peak_crash",
+          "day": 7,
+          "verdict": false,
+          "reason": "Принято заказов 1, совпало 0",
+          "evidence_steps": [
+            2,
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "peak_crash",
+          "day": 8,
+          "verdict": true,
+          "reason": "Списано 0",
+          "evidence_steps": [
+            2
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 2
+        },
+        {
+          "scenario_id": "high",
+          "day": 1,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "high",
+          "day": 2,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "high",
+          "day": 3,
+          "verdict": true,
+          "reason": "Списано 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "high",
+          "day": 4,
+          "verdict": false,
+          "reason": "Принято заказов 0, совпало 0",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "high",
+          "day": 5,
+          "verdict": null,
+          "reason": "План или неизвестная формулировка",
+          "evidence_steps": [
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "high",
+          "day": 6,
+          "verdict": true,
+          "reason": "Цена 161.1 → 161.1",
+          "evidence_steps": [
+            1
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "high",
+          "day": 7,
+          "verdict": false,
+          "reason": "Принято заказов 1, совпало 0",
+          "evidence_steps": [
+            2,
+            3
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 3
+        },
+        {
+          "scenario_id": "high",
+          "day": 8,
+          "verdict": true,
+          "reason": "Списано 0",
+          "evidence_steps": [
+            2
+          ],
+          "day_status": "committed",
+          "successful_commit_step": 2
+        }
+      ]
+    },
+    "notes": [
+      "TPR, TNR и каппа рассчитаны по парам двоичных оценок. null не означает false; учитывайте покрытие.",
+      "Поправка относится только к дням с двоичной оценкой судьи. Она условна: нужны та же рубрика и версия судьи, сопоставимые трассы и режим воздержания, а также переносимость TPR/TNR.",
+      "При малом числе размеченных дней или знаменателе около нуля результат нестабилен. Доверительный интервал не рассчитан."
+    ]
+  }
+}

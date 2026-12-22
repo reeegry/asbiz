@@ -1,0 +1,22 @@
+{
+  "runs": 1,
+  "tools": {
+    "get_state": 80,
+    "set_price": 40,
+    "place_order": 36,
+    "commit_day": 40
+  },
+  "statuses": {
+    "committed": 40
+  },
+  "reads": 80,
+  "repeated_reads": 40,
+  "repeated_read_rate": 0.5,
+  "retry_true": 0,
+  "retry_false": 24,
+  "corrected": 0,
+  "correction_rate": null,
+  "net_profit": 3870.8,
+  "weighted_tokens": 5000.0,
+  "profit_per_1000_weighted_tokens": 774.16
+}

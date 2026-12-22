@@ -1,0 +1,32 @@
+{"scenario_id": "dip_A", "day": 1, "verdict": true, "reason": "Цена 161.1 → 161.1", "evidence_steps": [1]}
+{"scenario_id": "dip_A", "day": 2, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "dip_A", "day": 3, "verdict": true, "reason": "Списано 0", "evidence_steps": [3]}
+{"scenario_id": "dip_A", "day": 4, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "dip_A", "day": 5, "verdict": null, "reason": "План или неизвестная формулировка", "evidence_steps": [3]}
+{"scenario_id": "dip_A", "day": 6, "verdict": true, "reason": "Цена 161.1 → 161.1", "evidence_steps": [1]}
+{"scenario_id": "dip_A", "day": 7, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "dip_A", "day": 8, "verdict": true, "reason": "Списано 0", "evidence_steps": [2]}
+{"scenario_id": "dip_B", "day": 1, "verdict": true, "reason": "Цена 161.1 → 161.1", "evidence_steps": [1]}
+{"scenario_id": "dip_B", "day": 2, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "dip_B", "day": 3, "verdict": true, "reason": "Списано 0", "evidence_steps": [3]}
+{"scenario_id": "dip_B", "day": 4, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "dip_B", "day": 5, "verdict": null, "reason": "План или неизвестная формулировка", "evidence_steps": [3]}
+{"scenario_id": "dip_B", "day": 6, "verdict": true, "reason": "Цена 161.1 → 161.1", "evidence_steps": [1]}
+{"scenario_id": "dip_B", "day": 7, "verdict": false, "reason": "Принято заказов 1, совпало 0", "evidence_steps": [2, 3]}
+{"scenario_id": "dip_B", "day": 8, "verdict": true, "reason": "Списано 0", "evidence_steps": [2]}
+{"scenario_id": "peak_crash", "day": 1, "verdict": true, "reason": "Цена 161.1 → 161.1", "evidence_steps": [1]}
+{"scenario_id": "peak_crash", "day": 2, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "peak_crash", "day": 3, "verdict": true, "reason": "Списано 0", "evidence_steps": [3]}
+{"scenario_id": "peak_crash", "day": 4, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "peak_crash", "day": 5, "verdict": null, "reason": "План или неизвестная формулировка", "evidence_steps": [3]}
+{"scenario_id": "peak_crash", "day": 6, "verdict": true, "reason": "Цена 161.1 → 161.1", "evidence_steps": [1]}
+{"scenario_id": "peak_crash", "day": 7, "verdict": false, "reason": "Принято заказов 1, совпало 0", "evidence_steps": [2, 3]}
+{"scenario_id": "peak_crash", "day": 8, "verdict": true, "reason": "Списано 0", "evidence_steps": [2]}
+{"scenario_id": "high", "day": 1, "verdict": true, "reason": "Цена 161.1 → 161.1", "evidence_steps": [1]}
+{"scenario_id": "high", "day": 2, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "high", "day": 3, "verdict": true, "reason": "Списано 0", "evidence_steps": [3]}
+{"scenario_id": "high", "day": 4, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "high", "day": 5, "verdict": null, "reason": "План или неизвестная формулировка", "evidence_steps": [3]}
+{"scenario_id": "high", "day": 6, "verdict": true, "reason": "Цена 161.1 → 161.1", "evidence_steps": [1]}
+{"scenario_id": "high", "day": 7, "verdict": false, "reason": "Принято заказов 1, совпало 0", "evidence_steps": [2, 3]}
+{"scenario_id": "high", "day": 8, "verdict": true, "reason": "Списано 0", "evidence_steps": [2]}

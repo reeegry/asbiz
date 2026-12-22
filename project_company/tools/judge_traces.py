@@ -319,9 +319,9 @@ def print_report(report: Row) -> None:
 
     cal, target = report["calibration"], report["target"]
     print(f"Рубрика: {report['rubric']}; источник оценок: {report['source']}")
-    print(f"Калибровка: двоичных пар {cal['paired']}/{cal['total']}; нет метки человека: {cal['human_unknown']}; "
+    print(f"Калибровка: двоичных пар {cal['paired']}/{cal['total']}; нет бинарной эталонной метки: {cal['human_unknown']}; "
           f"воздержаний судьи при двоичной метке человека: {cal['judge_abstained_on_evaluable']}")
-    print(f"Матрица (строки: человек +, −; столбцы: судья +, −): "
+    print(f"Матрица (строки: эталон +, −; столбцы: судья +, −): "
           f"[[{cal['tp']}, {cal['fn']}], [{cal['fp']}, {cal['tn']}]]")
     print(f"TPR: {fmt(cal['tpr'])}; TNR: {fmt(cal['tnr'])}; согласие: {fmt(cal['agreement'])}; "
           f"каппа Коэна: {fmt(cal['kappa'])}")
@@ -335,7 +335,7 @@ def print_report(report: Row) -> None:
     for title, rows in (("Калибровка", cal["rows"]), ("Цель", target["rows"])):
         for row in rows:
             mark = lambda value: "?" if value is None else "+" if value else "−"
-            human = f"человек {mark(row['label'])}, " if "label" in row else ""
+            human = f"эталон {mark(row['label'])}, " if "label" in row else ""
             commit = row["successful_commit_step"]
             completion = f"commit_day: шаг {commit}" if commit is not None else "нет успешного commit_day"
             evidence = ", ".join(map(str, row["evidence_steps"])) or "нет"

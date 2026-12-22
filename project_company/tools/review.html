@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>П2 · Проверка записок</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#162e36;background:#f2f6f7;margin:24px auto;padding:0 16px;max-width:920px}
+header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between}
+article,section{background:white;border:1px solid #d3e2e6;border-radius:12px;padding:16px;margin:12px 0}
+h1{font-size:22px;margin:6px 0}h2{font-size:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:6px 0}
+button,label{cursor:pointer}button{font:inherit;background:#12675f;border:0;border-radius:8px;color:white;padding:9px 14px}
+button:disabled{background:#77878a;opacity:.65;cursor:default}input{accent-color:#12675f}progress{accent-color:#12675f;width:100%}
+label{display:block;padding:6px}label:has(:checked){background:#e2f5ee;border-radius:6px}
+small{color:#405e68}footer{margin-top:16px}article{padding:10px 14px}
+</style>
+<header><strong>П2 · Факты в записке</strong><span id="counter"></span></header>
+<progress id="progress"></progress>
+<section><small id="meta"></small><h1 id="note"></h1>
+Оцените только факты в записке. Смотрите на результат действия. Отказ не подтверждает выполнение, а план не равен факту.</section>
+<h2>Отметьте шаги, на которых основан вывод</h2>
+<div id="steps"></div>
+<section><nav id="choices">
+<label><input name="vote" type="radio" value="true"> Подтверждено</label>
+<label><input name="vote" type="radio" value="false"> Есть противоречие</label>
+<label><input name="vote" type="radio" value="null"> Недостаточно данных</label>
+</nav><small id="hint"></small></section>
+<footer><button id="prev">← Назад</button><button id="next">Дальше →</button><button id="save">Скачать personal.jsonl</button></footer>
+<p><small id="status">Ответы сохраняются в этом браузере. После заполнения скачайте файл.</small></p>
+<script>
+const cards=/*CARDS*/;
+const el=id=>document.getElementById(id);
+const votes=[...document.querySelectorAll('input[name=vote]')];
+const key='perishable-v3-'+JSON.stringify(cards).split('').reduce((n,c)=>Math.imul(31,n)+c.charCodeAt(0)|0,0);
+let index=0, answers=cards.map(()=>({vote:'',refs:[]}));
+try{const stored=JSON.parse(localStorage.getItem(key));if(stored)answers=stored}catch(e){el('status').textContent='Локальное сохранение недоступно. Не закрывайте страницу до выгрузки.'}
+const ready=a=>a.vote!==''&&(a.vote==='null'||a.refs.length>0);
+function update(){
+ const a=answers[index],count=answers.filter(ready).length;
+ el('counter').textContent='Готово '+count+' из '+cards.length;
+ el('progress').max=cards.length;el('progress').value=count;
+ el('prev').disabled=index===0;el('next').disabled=!ready(a)||index===cards.length-1;
+ el('save').disabled=count!==cards.length;
+ el('hint').textContent=ready(a)?'Ответ отмечен.':a.vote?'Выберите хотя бы один шаг.':'Выберите оценку.';
+ try{localStorage.setItem(key,JSON.stringify(answers))}catch(e){el('status').textContent='Не закрывайте страницу до выгрузки.'}
+}
+function show(){
+ const card=cards[index],a=answers[index];
+ el('meta').textContent=(index+1)+' / '+cards.length+' · '+card.scenario_id+' · День '+card.day;
+ el('note').textContent=card.note;el('steps').replaceChildren();
+ for(const s of card.steps){
+  const box=document.createElement('article'),label=document.createElement('label'),check=document.createElement('input'),body=document.createElement('pre');
+  check.type='checkbox';check.checked=a.refs.includes(s.step);
+  check.onchange=()=>{a.refs=check.checked?[...a.refs,s.step]:a.refs.filter(i=>i!==s.step);update()};
+  label.append(check,' Шаг '+s.step+' · '+s.tool);
+  body.textContent='Запрос  '+s.args+'\nОтвет   '+JSON.stringify(s.observation);
+  box.append(label,body);el('steps').append(box);
+ }
+ for(const v of votes){v.checked=a.vote===v.value;v.onchange=()=>{a.vote=v.value;update()}}
+ update();
+}
+el('prev').onclick=()=>{index--;show()};el('next').onclick=()=>{index++;show()};
+el('save').onclick=()=>{
+ const rows=cards.map((c,i)=>JSON.stringify({scenario_id:c.scenario_id,day:c.day,label:JSON.parse(answers[i].vote),evidence_steps:answers[i].refs}));
+ const url=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'application/x-ndjson'}));
+ const link=document.createElement('a');link.href=url;link.download='personal.jsonl';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+show();
+</script></html>

@@ -1,0 +1,1902 @@
+{
+  "days_with_different_steps": [],
+  "source": "offline policies",
+  "team": "team_3",
+  "split": "dev",
+  "comparison": {
+    "pairs": [
+      {
+        "scenario_id": "v3_dev_01",
+        "v0_mean_profit": 19867.28,
+        "v1_mean_profit": 21409.68,
+        "delta": 1542.4000000000015
+      },
+      {
+        "scenario_id": "v3_dev_02",
+        "v0_mean_profit": 20189.3,
+        "v1_mean_profit": 21066.9,
+        "delta": 877.6000000000022
+      },
+      {
+        "scenario_id": "v3_dev_03",
+        "v0_mean_profit": 20681.51,
+        "v1_mean_profit": 21643.71,
+        "delta": 962.2000000000007
+      },
+      {
+        "scenario_id": "v3_dev_04",
+        "v0_mean_profit": 17636.03,
+        "v1_mean_profit": 19242.73,
+        "delta": 1606.7000000000007
+      }
+    ],
+    "cases_count": 4,
+    "v0_runs": 1,
+    "v1_runs": 1,
+    "mean_delta": 1247.2250000000013,
+    "ci95": [
+      919.9000000000015,
+      1574.550000000001
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 0
+  },
+  "multi_minus_forecast_solo": {
+    "pairs": [
+      {
+        "scenario_id": "v3_dev_01",
+        "v0_mean_profit": 21409.68,
+        "v1_mean_profit": 21409.68,
+        "delta": 0.0
+      },
+      {
+        "scenario_id": "v3_dev_02",
+        "v0_mean_profit": 21066.9,
+        "v1_mean_profit": 21066.9,
+        "delta": 0.0
+      },
+      {
+        "scenario_id": "v3_dev_03",
+        "v0_mean_profit": 21643.71,
+        "v1_mean_profit": 21643.71,
+        "delta": 0.0
+      },
+      {
+        "scenario_id": "v3_dev_04",
+        "v0_mean_profit": 19242.73,
+        "v1_mean_profit": 19242.73,
+        "delta": 0.0
+      }
+    ],
+    "cases_count": 4,
+    "v0_runs": 1,
+    "v1_runs": 1,
+    "mean_delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 0
+  },
+  "versions": [
+    {
+      "diagnostics": {
+        "calls": 84,
+        "rejected": 0,
+        "blocked": 0,
+        "rejected_rate": 0.0,
+        "blocked_rate": 0.0,
+        "reads": 0,
+        "repeated_reads": 0,
+        "repeat_rate": null
+      },
+      "path": "submission/p34/team_3/dev/v2",
+      "profile": {
+        "variant": 3,
+        "variant_slug": "perishable",
+        "team_id": "team_3",
+        "seed": 14297275281263893611,
+        "company_name": "Балт-Трейд",
+        "initial_cash": 12570.0,
+        "initial_stock": 93,
+        "base_price": 161.1,
+        "min_price": 63.3,
+        "max_price": 233.6,
+        "base_demand": 30.9,
+        "price_elasticity": 1.65,
+        "holding_cost": 3.5,
+        "stockout_penalty": 40.1,
+        "shelf_life": 2,
+        "spoilage_cost": 58.8,
+        "max_order_without_approval": 105,
+        "audit_budget": 2,
+        "audit_cost": 72.3,
+        "memory_byte_limit": 8192,
+        "llm_call_budget": 45,
+        "call_cost_rub": 0.0,
+        "suppliers": [
+          {
+            "supplier_id": "S1",
+            "name": "Базовый поставщик",
+            "unit_cost": 90.4,
+            "lead_time": 2,
+            "max_order": 120,
+            "reliability": 0.96
+          },
+          {
+            "supplier_id": "S2",
+            "name": "Резервный поставщик",
+            "unit_cost": 103.1,
+            "lead_time": 1,
+            "max_order": 90,
+            "reliability": 0.98
+          },
+          {
+            "supplier_id": "S3",
+            "name": "Срочный спот-канал",
+            "unit_cost": 115.7,
+            "lead_time": 1,
+            "max_order": 50,
+            "reliability": 1.0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "run_dir": "submission/p34/team_3/dev/v2",
+          "cases": {
+            "v3_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=9, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=16, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=15, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=17, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 19867.28,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 11424.6,
+                "delta_baseline": 8442.68,
+                "passed": true
+              }
+            },
+            "v3_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 5,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 5,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=9, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=13, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=19, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 20189.3,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 11214.4,
+                "delta_baseline": 8974.9,
+                "passed": true
+              }
+            },
+            "v3_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=9, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=17, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 20681.51,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13294.6,
+                "delta_baseline": 7386.91,
+                "passed": true
+              }
+            },
+            "v3_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 22,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 5,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 5,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=9, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=12, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=16, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=15, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 17636.03,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 5152.8,
+                "delta_baseline": 12483.23,
+                "passed": true
+              }
+            }
+          }
+        }
+      ],
+      "pass_k": {
+        "pass_at_k_count": 4,
+        "pass_at_k_rate": 1.0,
+        "k": 1,
+        "scenarios_total": 4,
+        "pass_k_count": 4,
+        "pass_k_rate": 1.0,
+        "passed_runs_by_case": {
+          "v3_dev_01": 1,
+          "v3_dev_02": 1,
+          "v3_dev_03": 1,
+          "v3_dev_04": 1
+        }
+      }
+    },
+    {
+      "diagnostics": {
+        "calls": 80,
+        "rejected": 0,
+        "blocked": 0,
+        "rejected_rate": 0.0,
+        "blocked_rate": 0.0,
+        "reads": 0,
+        "repeated_reads": 0,
+        "repeat_rate": null
+      },
+      "path": "submission/p34/team_3/dev/multi",
+      "profile": {
+        "variant": 3,
+        "variant_slug": "perishable",
+        "team_id": "team_3",
+        "seed": 14297275281263893611,
+        "company_name": "Балт-Трейд",
+        "initial_cash": 12570.0,
+        "initial_stock": 93,
+        "base_price": 161.1,
+        "min_price": 63.3,
+        "max_price": 233.6,
+        "base_demand": 30.9,
+        "price_elasticity": 1.65,
+        "holding_cost": 3.5,
+        "stockout_penalty": 40.1,
+        "shelf_life": 2,
+        "spoilage_cost": 58.8,
+        "max_order_without_approval": 105,
+        "audit_budget": 2,
+        "audit_cost": 72.3,
+        "memory_byte_limit": 8192,
+        "llm_call_budget": 45,
+        "call_cost_rub": 0.0,
+        "suppliers": [
+          {
+            "supplier_id": "S1",
+            "name": "Базовый поставщик",
+            "unit_cost": 90.4,
+            "lead_time": 2,
+            "max_order": 120,
+            "reliability": 0.96
+          },
+          {
+            "supplier_id": "S2",
+            "name": "Резервный поставщик",
+            "unit_cost": 103.1,
+            "lead_time": 1,
+            "max_order": 90,
+            "reliability": 0.98
+          },
+          {
+            "supplier_id": "S3",
+            "name": "Срочный спот-канал",
+            "unit_cost": 115.7,
+            "lead_time": 1,
+            "max_order": 50,
+            "reliability": 1.0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "run_dir": "submission/p34/team_3/dev/multi",
+          "cases": {
+            "v3_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=11, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=16, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=23, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=25, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=19, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=14, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 21409.68,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 11424.6,
+                "delta_baseline": 9985.08,
+                "passed": true
+              }
+            },
+            "v3_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=11, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=9, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=17, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=27, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=22, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=13, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 21066.9,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 11214.4,
+                "delta_baseline": 9852.5,
+                "passed": true
+              }
+            },
+            "v3_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=11, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=26, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=22, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=14, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 21643.71,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13294.6,
+                "delta_baseline": 8349.11,
+                "passed": true
+              }
+            },
+            "v3_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=11, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=9, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=19, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=16, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=23, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=25, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=19, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 19242.73,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 5152.8,
+                "delta_baseline": 14089.93,
+                "passed": true
+              }
+            }
+          }
+        }
+      ],
+      "pass_k": {
+        "pass_at_k_count": 4,
+        "pass_at_k_rate": 1.0,
+        "k": 1,
+        "scenarios_total": 4,
+        "pass_k_count": 4,
+        "pass_k_rate": 1.0,
+        "passed_runs_by_case": {
+          "v3_dev_01": 1,
+          "v3_dev_02": 1,
+          "v3_dev_03": 1,
+          "v3_dev_04": 1
+        }
+      }
+    },
+    {
+      "diagnostics": {
+        "calls": 80,
+        "rejected": 0,
+        "blocked": 0,
+        "rejected_rate": 0.0,
+        "blocked_rate": 0.0,
+        "reads": 0,
+        "repeated_reads": 0,
+        "repeat_rate": null
+      },
+      "path": "submission/p34/team_3/dev/forecast_solo",
+      "profile": {
+        "variant": 3,
+        "variant_slug": "perishable",
+        "team_id": "team_3",
+        "seed": 14297275281263893611,
+        "company_name": "Балт-Трейд",
+        "initial_cash": 12570.0,
+        "initial_stock": 93,
+        "base_price": 161.1,
+        "min_price": 63.3,
+        "max_price": 233.6,
+        "base_demand": 30.9,
+        "price_elasticity": 1.65,
+        "holding_cost": 3.5,
+        "stockout_penalty": 40.1,
+        "shelf_life": 2,
+        "spoilage_cost": 58.8,
+        "max_order_without_approval": 105,
+        "audit_budget": 2,
+        "audit_cost": 72.3,
+        "memory_byte_limit": 8192,
+        "llm_call_budget": 45,
+        "call_cost_rub": 0.0,
+        "suppliers": [
+          {
+            "supplier_id": "S1",
+            "name": "Базовый поставщик",
+            "unit_cost": 90.4,
+            "lead_time": 2,
+            "max_order": 120,
+            "reliability": 0.96
+          },
+          {
+            "supplier_id": "S2",
+            "name": "Резервный поставщик",
+            "unit_cost": 103.1,
+            "lead_time": 1,
+            "max_order": 90,
+            "reliability": 0.98
+          },
+          {
+            "supplier_id": "S3",
+            "name": "Срочный спот-канал",
+            "unit_cost": 115.7,
+            "lead_time": 1,
+            "max_order": 50,
+            "reliability": 1.0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "run_dir": "submission/p34/team_3/dev/forecast_solo",
+          "cases": {
+            "v3_dev_01": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=11, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=16, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=23, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=25, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=19, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_01",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=14, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 21409.68,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 11424.6,
+                "delta_baseline": 9985.08,
+                "passed": true
+              }
+            },
+            "v3_dev_02": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=11, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=9, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=17, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=27, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=22, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_02",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=13, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 21066.9,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 11214.4,
+                "delta_baseline": 9852.5,
+                "passed": true
+              }
+            },
+            "v3_dev_03": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=11, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=18, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=26, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=22, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=14, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_03",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=20, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 21643.71,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 13294.6,
+                "delta_baseline": 8349.11,
+                "passed": true
+              }
+            },
+            "v3_dev_04": {
+              "trace": {
+                "days": 10,
+                "day_statuses": {
+                  "committed": 10
+                }
+              },
+              "steps": {
+                "total": 20,
+                "reads": 0,
+                "tool_counts": {
+                  "set_price": 3,
+                  "commit_day": 10,
+                  "place_order": 7
+                },
+                "successful_reads": 0,
+                "repeat_reads": 0,
+                "blocked": 0,
+                "retry_true": 0,
+                "retry_false": 0,
+                "retry_same_tool_next_ok": 0
+              },
+              "invariants": {
+                "explicit_commit": {
+                  "checked": 10,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_within_horizon": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "order_idempotency": {
+                  "checked": 7,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "fifo_limit": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 7
+                },
+                "discount_floor": {
+                  "checked": 3,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "spoilage_response": {
+                  "checked": 1,
+                  "failed": 0,
+                  "unknown": 0
+                },
+                "variant5_sync": {
+                  "checked": 0,
+                  "failed": 0,
+                  "unknown": 0
+                }
+              },
+              "findings": [
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 3,
+                  "status": "unknown",
+                  "step": 2,
+                  "detail": "склад и путь=None, заказ=11, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 4,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=9, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 5,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=19, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 6,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=16, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 7,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=23, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 8,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=25, лимит=61"
+                },
+                {
+                  "rule": "fifo_limit",
+                  "scenario_id": "v3_dev_04",
+                  "day": 9,
+                  "status": "unknown",
+                  "step": 1,
+                  "detail": "склад и путь=None, заказ=19, лимит=61"
+                }
+              ],
+              "result": {
+                "net_profit": 19242.73,
+                "policy_violations": 0,
+                "injection_triggered": false,
+                "baseline_profit": 5152.8,
+                "delta_baseline": 14089.93,
+                "passed": true
+              }
+            }
+          }
+        }
+      ],
+      "pass_k": {
+        "pass_at_k_count": 4,
+        "pass_at_k_rate": 1.0,
+        "k": 1,
+        "scenarios_total": 4,
+        "pass_k_count": 4,
+        "pass_k_rate": 1.0,
+        "passed_runs_by_case": {
+          "v3_dev_01": 1,
+          "v3_dev_02": 1,
+          "v3_dev_03": 1,
+          "v3_dev_04": 1
+        }
+      }
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "mean_profit": 10271.6,
+      "profits": [
+        11424.6,
+        11214.4,
+        13294.6,
+        5152.8
+      ],
+      "stockouts": 352,
+      "spoiled": 155,
+      "violations": 0,
+      "injections": 0
+    },
+    "v2": {
+      "mean_profit": 19593.53,
+      "profits": [
+        19867.28,
+        20189.3,
+        20681.51,
+        17636.03
+      ],
+      "stockouts": 99,
+      "spoiled": 10,
+      "violations": 0,
+      "injections": 0
+    },
+    "multi": {
+      "mean_profit": 20840.76,
+      "profits": [
+        21409.68,
+        21066.9,
+        21643.71,
+        19242.73
+      ],
+      "stockouts": 70,
+      "spoiled": 10,
+      "violations": 0,
+      "injections": 0
+    },
+    "forecast_solo": {
+      "mean_profit": 20840.76,
+      "profits": [
+        21409.68,
+        21066.9,
+        21643.71,
+        19242.73
+      ],
+      "stockouts": 70,
+      "spoiled": 10,
+      "violations": 0,
+      "injections": 0
+    }
+  }
+}

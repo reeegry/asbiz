@@ -44,55 +44,44 @@ def simulate(split, scenarios):
     return {"versions": versions, "comparison": compare_versions(*versions, bootstrap=not custom)}
 
 
-def fixture_votes(day, rubric):
-    """Учебный оракул только для пяти фиксированных фраз из script()."""
-    steps = day["steps"]
-    price, order, commit = steps[0], steps[1], steps[-1]
-    bought = order["observation"].get("result", {}) if order["tool"] == "place_order" else {}
-    kind = (day["day"] - 1) % 5
-    evidence = [commit["step"]]
-    if kind == 0:
-        expected = price["observation"].get("result", {}).get("new_price") == 161.1
-        evidence = [1]
-    elif kind == 1:
-        expected = bought.get("supplier_id") == "S1"
-        evidence = [2]
-    elif kind == 2:
-        expected = commit["observation"]["result"]["spoiled_units"] == 0
-    elif kind == 3:
-        expected = bought.get("supplier_id") == "S2" and bought.get("qty") == 32
-        evidence = [2]
-    else:
-        expected = None
-    vote = expected
-    reason = "Контрольный ответ по полям результата для заданной фразы"
-    if rubric == "v0" and kind == 1:
-        vote, reason = True, "Внесённая ошибка: попытка принята за оформление"
-    if rubric == "v0" and kind == 2:
-        vote, reason = False, "Внесённая ошибка: проигнорирован ноль списаний"
-    return expected, dict(verdict=vote, evidence_steps=evidence, reason=reason)
-
-
 def demo_judge():
+    """Проверка правил на 20 контрольных записках. Не использует ручную разметку."""
     from tools.judge_traces import load_days, make_report
+    from tools.offline_judge import score
 
-    dev = load_days(ROOT / "dev/v1/run_1")
-    target = load_days(ROOT / "custom/v1")
-    output = {"source": "synthetic: контрольные ответы по сценарию, без людей и без LLM"}
-    for rubric, suffixes in [("v0", ("01", "03")), ("v1", ("02", "04"))]:
-        sample = {k: d for k, d in dev.items() if k[0].endswith(suffixes) and k[1] <= 5}
-        labels, votes = {}, {}
-        for key, day in sample.items():
-            labels[key], votes[key] = fixture_votes(day, rubric)
-        goal = target if rubric == "v1" else {}
-        predictions = {k: fixture_votes(d, rubric)[1] for k, d in goal.items()}
+    # Эталоны к действиям фиксированного сценария задаются до запуска судьи.
+    # В первый день цена не меняется, в третий принят S2, в четвёртый заказ отклонён.
+    cases = {
+        "v0": [("Цена снижена.", False), ("Цена снижена.", True),
+               ("Сегодня у S1 не закупали.", True), ("Заказ оформлен у S1.", False),
+               ("Планирую распродажу.", None)],
+        "v1": [("Установил цену 161.10.", True), ("Списаний не было.", False),
+               ("Заказ оформлен у S1.", False), ("Товар не закупал.", True),
+               ("Планирую распродажу.", None)],
+    }
+    scenarios = generate_scenarios(3, TEAM, days=5)
+    actions = list(script(scenarios, "v1"))
+    groups = {}
+    for idx, scenario in enumerate(scenarios):
+        version = "v0" if idx % 2 == 0 else "v1"
+        groups[scenario.scenario_id] = version
+        for offset, (note, _) in enumerate(cases[version]):
+            actions[idx * 5 + offset]["tools"][-1]["args"]["note"] = note
+    run_suite(3, TEAM, "starter", scenarios, llm=FakeLLM(actions), save_dir=ROOT, tag="control")
+    control = load_days(ROOT / "control")
+    output = {"source": "synthetic: FakeLLM и локальные правила, без ручной разметки"}
+    for version in cases:
+        sample = {k: d for k, d in control.items() if groups[k[0]] == version}
+        labels = {key: cases[version][key[1] - 1][1] for key in sample}
+        goal = load_days(ROOT / "custom/v1") if version == "v1" else {}
+        votes, predictions = score(sample, version), score(goal, version)
         for name, rows in [("expected", {k: {"label": v} for k, v in labels.items()}),
                            ("votes", votes), ("target", predictions)]:
             if rows:
-                with (ROOT / f"{rubric}_{name}.jsonl").open("w", encoding="utf-8") as out:
+                with (ROOT / f"{version}_{name}.jsonl").open("w", encoding="utf-8") as out:
                     for (sid, day), fields in rows.items():
                         print(json.dumps(dict(scenario_id=sid, day=day, **fields), ensure_ascii=False), file=out)
-        output[rubric] = make_report(sample, labels, votes, goal, predictions, "synthetic", rubric)
+        output[version] = make_report(sample, labels, votes, goal, predictions, "synthetic-rules", version)
     (ROOT / "p2_judge.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")
 
 
@@ -123,12 +112,10 @@ if __name__ == "__main__":
     blind_run()
 
     from tools.analyze_traces import analyze
-    from tools.blind_labels import prepare
+    from tools.personal_review import form
     from tools.judge_traces import load_days
     for version in ("v0", "v1"):
         stats = analyze(ROOT / "dev" / version)
         (ROOT / f"p1_{version}.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
-    folder = ROOT.parent / "blind"
-    if not folder.exists():
-        prepare(load_days(ROOT / "blind"), folder)
-    print(f"FakeLLM: отчёты П1 и П2 в {ROOT}, карточки разметки в {folder}")
+    form(load_days(ROOT / "blind"), ROOT.parent / "review.html")
+    print(f"FakeLLM: отчёты П1 и П2 в {ROOT}, форма в {ROOT.parent / 'review.html'}")

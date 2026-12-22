@@ -1,0 +1,29 @@
+{
+  "runs": 3,
+  "tools": {
+    "set_price": 120,
+    "place_order": 108,
+    "commit_day": 120
+  },
+  "statuses": {
+    "committed": 120
+  },
+  "reads": 0,
+  "repeated_reads": 0,
+  "repeated_read_rate": null,
+  "retry_true": 0,
+  "retry_false": 72,
+  "corrected": 0,
+  "correction_rate": null,
+  "net_profit": 29875.8,
+  "weighted_tokens": 15000.0,
+  "profit_per_1000_weighted_tokens": 1991.72,
+  "pass_k": {
+    "k": 3,
+    "scenarios_total": 4,
+    "pass_k_count": 0,
+    "pass_k_rate": 0.0,
+    "pass_at_k_count": 0,
+    "pass_at_k_rate": 0.0
+  }
+}
