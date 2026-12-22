@@ -19,7 +19,7 @@ from desk.llm import Usage, tool_result
 
 from .scenarios import VARIANTS, CompanyProfile, Scenario
 from .sim import CompanySim, EpisodeResult
-from .tools import Registry, ToolContext, build_registry, default_order_policy
+from .tools import Registry, ToolContext, build_registry, default_order_policy, order_limits
 
 
 def build_system_prompt(profile: CompanyProfile, *, v1: bool = True) -> str:
@@ -144,12 +144,16 @@ def perishable_state(sim: CompanySim) -> Dict[str, Any]:
     }
 
 
-def _day_prompt(sim: CompanySim, *, v1: bool = True, recent_reports=None) -> str:
+def _day_prompt(sim: CompanySim, *, v1: bool = True, v2: bool = False, recent_reports=None) -> str:
     if sim.profile.variant == 3 and v1:
         reports = recent_reports if recent_reports is not None else []
         reports[:] = [r for r in reports if sim.day - r["day"] <= 2]
         reports.extend(sim.get_reports())
         payload = perishable_state(sim)
+        if v2:
+            payload["max_order_now"] = order_limits(sim)
+            payload["elasticity"] = sim.profile.price_elasticity
+            payload["base_demand"] = sim.profile.base_demand
         payload["notes"] = sim.read_notes()["notes"]
         return "%s\n<reports>%s</reports>" % (
             json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
@@ -185,6 +189,7 @@ def run_day_agent(
     system: str,
     *,
     v1: bool = True,
+    v2: bool = False,
     recent_reports: Optional[List[Dict[str, Any]]] = None,
     max_steps: int = 6,
     max_total_tokens: int = 35_000,
@@ -194,7 +199,7 @@ def run_day_agent(
     day_num = ctx.sim.day
     messages: List[Dict[str, Any]] = [
         {"role": "system", "content": system},
-        {"role": "user", "content": _day_prompt(ctx.sim, v1=v1, recent_reports=recent_reports)},
+        {"role": "user", "content": _day_prompt(ctx.sim, v1=v1, v2=v2, recent_reports=recent_reports)},
     ]
     steps: List[TraceStep] = []
     usage = Usage()
@@ -267,6 +272,10 @@ def run_episode(
     ctx = ToolContext(sim=sim, trace_id=trace_id, approve=approve)
     v1 = agent_name != "v0"
     sys_prompt = system or build_system_prompt(profile, v1=v1)
+    v2 = profile.variant == 3 and agent_name in {"v2", "multi", "forecast_solo"}
+    if v2 and system is None:
+        sys_prompt += (" Сделай не более одной закупки за день. Для выбранного поставщика "
+                       "не превышай max_order_now. При нуле пропусти закупку.")
     recent_reports: List[Dict[str, Any]] = []
 
     total_usage = Usage()
@@ -282,6 +291,7 @@ def run_episode(
             ctx,
             sys_prompt,
             v1=v1,
+            v2=v2,
             recent_reports=recent_reports,
             max_steps=max_steps_per_day,
             max_total_tokens=max_tokens_per_day,

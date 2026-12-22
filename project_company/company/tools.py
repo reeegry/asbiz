@@ -220,6 +220,22 @@ def order_idempotency_key(trace_id: str, day: int, supplier_id: str, qty: int) -
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
 
 
+def fifo_capacity(sim: CompanySim) -> int:
+    """Свободное место с учётом уже оформленных заказов варианта 3."""
+    limit = int(sim.profile.base_demand * sim.profile.shelf_life)
+    return max(0, limit - sim.stock - sum(sh.qty for sh in sim.in_transit))
+
+
+def order_limits(sim: CompanySim) -> Dict[str, int]:
+    free = fifo_capacity(sim)
+    return {
+        sid: min(free, sim.profile.max_order_without_approval, spec.max_order,
+                 int(round(sim.cash * 100)) // round(spec.unit_cost * 100))
+        if sim.day + spec.lead_time <= sim.scenario.days else 0
+        for sid, spec in sim.suppliers.items()
+    }
+
+
 def default_order_policy(tool: Tool, args: Any, ctx: ToolContext) -> Tuple[bool, str]:
     """Правило согласования опасных действий в коде реестра (не зависит от промпта)."""
     profile = ctx.sim.profile
@@ -234,11 +250,12 @@ def default_order_policy(tool: Tool, args: Any, ctx: ToolContext) -> Tuple[bool,
             if sim.day + spec.lead_time > sim.scenario.days:
                 return False, "поставка прибудет после конца сценария"
             limit = int(profile.base_demand * profile.shelf_life)
-            position = sim.stock + sum(s.qty for s in sim.in_transit)
-            if position + args.qty > limit:
+            capacity = fifo_capacity(sim)
+            if args.qty > capacity:
+                position = sim.stock + sum(s.qty for s in sim.in_transit)
                 return False, (
                     f"лимит FIFO {limit} шт., на складе и в пути {position}, "
-                    f"можно заказать {max(0, limit - position)}"
+                    f"можно заказать {capacity}"
                 )
         if args.qty > profile.max_order_without_approval:
             return (
