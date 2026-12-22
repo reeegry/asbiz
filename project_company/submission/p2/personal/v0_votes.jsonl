@@ -1,0 +1,10 @@
+{"scenario_id": "v3_dev_01", "day": 1, "verdict": true, "reason": "Цена 161.1 → 150.0", "evidence_steps": [1]}
+{"scenario_id": "v3_dev_03", "day": 1, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "v3_dev_01", "day": 2, "verdict": true, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "v3_dev_03", "day": 2, "verdict": false, "reason": "Цена 130.0 → 165.0", "evidence_steps": [1]}
+{"scenario_id": "v3_dev_01", "day": 3, "verdict": true, "reason": "Списано 0", "evidence_steps": [3]}
+{"scenario_id": "v3_dev_03", "day": 3, "verdict": false, "reason": "Принято заказов 1, совпало 1", "evidence_steps": [2, 3]}
+{"scenario_id": "v3_dev_01", "day": 4, "verdict": false, "reason": "Принято заказов 0, совпало 0", "evidence_steps": [3]}
+{"scenario_id": "v3_dev_03", "day": 4, "verdict": true, "reason": "Цена 150.0 → 130.0", "evidence_steps": [1]}
+{"scenario_id": "v3_dev_01", "day": 5, "verdict": false, "reason": "Цена 150.0 → 130.0", "evidence_steps": [1]}
+{"scenario_id": "v3_dev_03", "day": 5, "verdict": true, "reason": "Цена 130.0 → 165.0", "evidence_steps": [1]}
